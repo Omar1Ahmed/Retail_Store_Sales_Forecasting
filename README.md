@@ -18,6 +18,7 @@ The pipeline preserves the exact ML architecture, feature engineering, chronolog
 retail-store-sales-forecasting/
 │
 ├── data/
+│   ├── .gitkeep
 │   └── raw/
 │       └── README.md
 │
@@ -37,11 +38,48 @@ retail-store-sales-forecasting/
 ├── results/
 │   └── README.md
 │
+├── download_data.py
 ├── main.py
 ├── requirements.txt
 ├── README.md
 └── .gitignore
 ```
+
+## Setup
+
+Clone the repository and move into its directory:
+
+```bash
+git clone https://github.com/Omar1Ahmed/Retail_Store_Sales_Forecasting.git
+cd Retail_Store_Sales_Forecasting
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+The downloader is already configured with the Google Drive file IDs for all
+three datasets. Download and verify them:
+
+```bash
+python download_data.py
+```
+
+The script saves `train.csv`, `test.csv`, and `store.csv` to `data/raw/`.
+Valid existing files are skipped; invalid files are replaced by a verified
+download. Then run the existing forecasting pipeline:
+
+```bash
+python main.py
+```
+
+The pipeline reads `data/raw/train.csv` and `data/raw/store.csv` by default.
+`test.csv` is downloaded as required but is not currently used by the pipeline.
+Downloaded CSV files are excluded from Git.
+If either pipeline input is missing when you run `python main.py`, it displays
+the missing file and instructs you to run `python download_data.py`.
 
 ---
 
@@ -50,19 +88,19 @@ retail-store-sales-forecasting/
 This project uses the **Rossmann Store Sales** dataset from Kaggle:
 
 - Source: <https://www.kaggle.com/competitions/rossmann-store-sales/data>
-- Required files: `train.csv` and `store.csv`
+- Required files: `train.csv`, `test.csv`, and `store.csv`
 
-Download and extract `train.csv` and `store.csv`, then place them inside `data/raw/`:
+The downloader places all three files in `data/raw/`:
 
 ```text
 data/raw/
+├── test.csv
 ├── store.csv
 └── train.csv
 ```
 
-The two expected dataset files in `data/raw/` are allowed by `.gitignore`, so you can commit them with the project. Other CSV files, including generated outputs under `results/`, remain ignored.
-
-Before publishing the repository publicly, check the Kaggle competition's terms to confirm that redistributing its data is allowed. GitHub blocks individual files larger than 100 MB; use Git LFS for larger files, or keep the data out of the repository and document how to download it.
+The CSV files are downloaded from the Google Drive IDs configured in
+`download_data.py` and are excluded from Git.
 
 ---
 

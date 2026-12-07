@@ -1,6 +1,7 @@
 """Main execution pipeline for Retail Store Sales Forecasting."""
 
 import argparse
+import sys
 from pathlib import Path
 from typing import Optional
 
@@ -81,7 +82,16 @@ def run_pipeline(
 ) -> None:
     """Execute the complete loading, preprocessing, training, forecasting, and evaluation pipeline."""
     print(f"Loading datasets from:\n  train: {train_path}\n  store: {store_path}")
-    df = load_and_merge_data(train_path=train_path, store_path=store_path)
+    try:
+        df = load_and_merge_data(train_path=train_path, store_path=store_path)
+    except FileNotFoundError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        print(
+            "Download the required datasets by running `python download_data.py` "
+            "from the project root, then run `python main.py` again.",
+            file=sys.stderr,
+        )
+        raise SystemExit(1) from None
 
     print("Preprocessing features...")
     df = preprocess_data(df)
